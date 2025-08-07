@@ -18,4 +18,30 @@ function fibs(n) {
 
   return fibArr;
 }
-console.log(fibs(8));
+// console.log(fibs(8));
+
+// Using recursion
+
+function fibsRec(n) {
+  console.log("This was printed recursively");
+
+  if (n <= 0) {
+    console.log("n must be > 0");
+    return [];
+  }
+
+  if (n == 1) {
+    return [0];
+  }
+
+  if (n == 2) {
+    return [0, 1];
+  }
+
+  let fibArr = fibsRec(n - 1);
+  fibArr.push(fibArr[fibArr.length - 2] + fibArr[fibArr.length - 1]);
+
+  return fibArr;
+}
+
+console.log(fibsRec(8));
